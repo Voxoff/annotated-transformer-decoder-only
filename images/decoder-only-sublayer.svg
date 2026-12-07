@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#222222"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="24" y="30" font-size="15" fill="#222222" font-weight="bold">One <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14">DecoderLayer</tspan>, as the code runs it</text>
+<text x="24" y="49" font-size="12.5" fill="#5F6368">Two sublayers, each wrapped in a <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">SublayerConnection</tspan>: norm, sublayer, add</text>
+<text x="330" y="82" font-size="12.5" fill="#222222" text-anchor="middle">output x: (batch, seq, 512), on to the next layer</text>
+<rect x="236" y="104" width="214" height="152" rx="10" fill="none" stroke="#A0A4A8" stroke-width="1.3" stroke-dasharray="6 4"/>
+<circle cx="330" cy="124" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M324,124 H336 M330,118 V130" stroke="#222222" stroke-width="1.2"/>
+<polyline points="330,115 330,90" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="330,146 330,133" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="255.0" y="146" width="150" height="40" rx="5" fill="#CBE6F3" stroke="#222222" stroke-width="1.2"/>
+<text x="330" y="163.0" font-size="13" fill="#222222" text-anchor="middle">Feed</text>
+<text x="330" y="178.4" font-size="13" fill="#222222" text-anchor="middle">Forward</text>
+<polyline points="330,202 330,186" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="255.0" y="202" width="150" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="330" y="217.7" font-size="13" fill="#222222" text-anchor="middle">LayerNorm</text>
+<polyline points="330,244 430,244 430,124 339,124" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="226" y="166" font-size="13" fill="#222222" text-anchor="end"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">sublayer[1]</tspan></text>
+<text x="226" y="183" font-size="12" fill="#5F6368" text-anchor="end">a <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">SublayerConnection</tspan></text>
+<text x="226" y="199" font-size="12" fill="#5F6368" text-anchor="end">wrapping <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">feed_forward</tspan></text>
+<rect x="236" y="270" width="214" height="180" rx="10" fill="none" stroke="#A0A4A8" stroke-width="1.3" stroke-dasharray="6 4"/>
+<circle cx="330" cy="290" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M324,290 H336 M330,284 V296" stroke="#222222" stroke-width="1.2"/>
+<polyline points="330,281 330,224" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="330,312 330,299" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="255.0" y="312" width="150" height="54" rx="5" fill="#FBDDB7" stroke="#222222" stroke-width="1.2"/>
+<text x="330" y="328.3" font-size="13" fill="#222222" text-anchor="middle">Masked</text>
+<text x="330" y="343.7" font-size="13" fill="#222222" text-anchor="middle">Multi-Head</text>
+<text x="330" y="359.0" font-size="13" fill="#222222" text-anchor="middle">Attention</text>
+<polyline points="330,396 330,384" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="290,384 370,384" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="290,384 290,366" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="295" y="380" font-size="10" fill="#5F6368">Q</text>
+<polyline points="330,384 330,366" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="335" y="380" font-size="10" fill="#5F6368">K</text>
+<polyline points="370,384 370,366" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="375" y="380" font-size="10" fill="#5F6368">V</text>
+<rect x="255.0" y="396" width="150" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="330" y="411.7" font-size="13" fill="#222222" text-anchor="middle">LayerNorm</text>
+<polyline points="330,490 330,418" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="330,438 430,438 430,290 339,290" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="226" y="336" font-size="13" fill="#222222" text-anchor="end"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">sublayer[0]</tspan></text>
+<text x="226" y="353" font-size="12" fill="#5F6368" text-anchor="end">a <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">SublayerConnection</tspan></text>
+<text x="226" y="369" font-size="12" fill="#5F6368" text-anchor="end">wrapping <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">self_attn</tspan>,</text>
+<text x="226" y="385" font-size="12" fill="#5F6368" text-anchor="end">masked by <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">target_mask</tspan></text>
+<text x="330" y="506" font-size="12.5" fill="#222222" text-anchor="middle">input x: (batch, seq, 512)</text>
+<text transform="translate(434,184) rotate(90)" font-size="10.5" text-anchor="middle" fill="#5F6368" font-style="italic">residual</text>
+<text transform="translate(434,364) rotate(90)" font-size="10.5" text-anchor="middle" fill="#5F6368" font-style="italic">residual</text>
+<polyline points="500,20 500,540" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="520" y="30" font-size="15" fill="#222222" font-weight="bold">Where the norm goes</text>
+<text x="520" y="49" font-size="12.5" fill="#5F6368">A sublayer is the attention or the feed-forward</text>
+<text x="625" y="88" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">The paper</text>
+<text x="625" y="105" font-size="12" fill="#5F6368" text-anchor="middle">sublayer, add, then norm</text>
+<text x="840" y="88" font-size="14" fill="#222222" text-anchor="middle" font-weight="bold">This code</text>
+<text x="840" y="105" font-size="12" fill="#5F6368" text-anchor="middle">norm, sublayer, then add</text>
+<rect x="559" y="180" width="132" height="86" rx="8" fill="#FAFBE6" stroke="#B9BC5A" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="553" y="226" font-size="12" fill="#5F6368" text-anchor="end">Add &amp; Norm</text>
+<polyline points="625,188 625,132" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="625" y="126" font-size="12.5" fill="#222222" text-anchor="middle">out</text>
+<rect x="565.0" y="188" width="120" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="203.7" font-size="13" fill="#222222" text-anchor="middle">LayerNorm</text>
+<polyline points="625,241 625,210" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<circle cx="625" cy="250" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M619,250 H631 M625,244 V256" stroke="#222222" stroke-width="1.2"/>
+<polyline points="625,284 625,259" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="565.0" y="284" width="120" height="40" rx="5" fill="#ECECEC" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="308.7" font-size="13" fill="#222222" text-anchor="middle">sublayer</text>
+<polyline points="625,380 625,324" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="625,346 699,346 699,250 634,250" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="625" y="396" font-size="12.5" fill="#222222" text-anchor="middle">x</text>
+<text x="625" y="428" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">LayerNorm(x + Sublayer(x))</tspan></text>
+<text x="625" y="445" font-size="11.5" fill="#5F6368" text-anchor="middle">the paper, section 3.1</text>
+<polyline points="840,214 840,132" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="840" y="126" font-size="12.5" fill="#222222" text-anchor="middle">out</text>
+<circle cx="840" cy="223" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M834,223 H846 M840,217 V229" stroke="#222222" stroke-width="1.2"/>
+<polyline points="840,248 840,232" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="780.0" y="248" width="120" height="40" rx="5" fill="#ECECEC" stroke="#222222" stroke-width="1.2"/>
+<text x="840" y="272.7" font-size="13" fill="#222222" text-anchor="middle">sublayer</text>
+<polyline points="840,310 840,288" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="780.0" y="310" width="120" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="840" y="325.7" font-size="13" fill="#222222" text-anchor="middle">LayerNorm</text>
+<polyline points="840,380 840,332" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="840,346 914,346 914,223 849,223" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="840" y="396" font-size="12.5" fill="#222222" text-anchor="middle">x</text>
+<text x="840" y="428" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">x + sublayer(self.norm(x))</tspan></text>
+<text x="840" y="445" font-size="11.5" fill="#5F6368" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">SublayerConnection.forward</tspan></text>
+<text x="520" y="490" font-size="12.5" fill="#5F6368">Norm first means each layer ends with an add, not a norm, so <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">Decoder</tspan></text>
+<text x="520" y="508" font-size="12.5" fill="#5F6368">applies one last <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">LayerNorm</tspan> after the stack (<tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">self.norm</tspan>).</text>
+<text x="520" y="526" font-size="12.5" fill="#5F6368">The add works because every sublayer keeps x&#x27;s shape: (batch, seq, 512).</text>
+</svg>

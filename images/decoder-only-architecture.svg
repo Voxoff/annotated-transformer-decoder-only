@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="676" viewBox="0 0 1020 676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#222222"/></marker></defs>
+<rect width="1020" height="676" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" fill="#222222" font-weight="bold">The paper&#x27;s Transformer (its Figure 1)</text>
+<text x="16" y="45" font-size="12.5" fill="#5F6368">Faded, in red dashes: what this notebook removes</text>
+<g opacity="0.33">
+<rect x="40" y="294" width="172" height="230" rx="10" fill="#F1F1F1" stroke="#222222" stroke-width="1.2"/>
+<polyline points="135,539 135,500" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="95,500 175,500" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="95,500 95,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="135,500 135,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="175,500 175,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="70.0" y="448" width="130" height="40" rx="5" fill="#FBDDB7" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="465.0" font-size="13" fill="#222222" text-anchor="middle">Multi-Head</text>
+<text x="135" y="480.3" font-size="13" fill="#222222" text-anchor="middle">Attention</text>
+<polyline points="135,448 135,434" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="70.0" y="412" width="130" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="427.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="135,512 52.0,512 52.0,423 70.0,423" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="135,412 135,384" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="70.0" y="344" width="130" height="40" rx="5" fill="#CBE6F3" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="361.0" font-size="13" fill="#222222" text-anchor="middle">Feed</text>
+<text x="135" y="376.3" font-size="13" fill="#222222" text-anchor="middle">Forward</text>
+<polyline points="135,344 135,330" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="70.0" y="308" width="130" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="323.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="135,398 52.0,398 52.0,319 70.0,319" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="34" y="414" font-size="14" fill="#222222" text-anchor="end">N×</text>
+<circle cx="135" cy="548" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M129,548 H141 M135,542 V554" stroke="#222222" stroke-width="1.2"/>
+<circle cx="95" cy="548" r="13" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<polyline points="86.0,548.0 86.8,546.7 87.5,545.5 88.2,544.5 89.0,543.7 89.8,543.2 90.5,543.0 91.2,543.2 92.0,543.7 92.8,544.5 93.5,545.5 94.2,546.7 95.0,548.0 95.8,549.3 96.5,550.5 97.2,551.5 98.0,552.3 98.8,552.8 99.5,553.0 100.2,552.8 101.0,552.3 101.8,551.5 102.5,550.5 103.2,549.3 104.0,548.0" fill="none" stroke="#222222" stroke-width="1.1"/>
+<polyline points="108,548 126,548" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="74" y="545" font-size="12" fill="#222222" text-anchor="end">Positional</text>
+<text x="74" y="560" font-size="12" fill="#222222" text-anchor="end">Encoding</text>
+<polyline points="135,572 135,557" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="70.0" y="572" width="130" height="40" rx="5" fill="#F8D9D8" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="589.0" font-size="13" fill="#222222" text-anchor="middle">Input</text>
+<text x="135" y="604.4" font-size="13" fill="#222222" text-anchor="middle">Embedding</text>
+<polyline points="135,630 135,612" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="135" y="645" font-size="13" fill="#222222" text-anchor="middle">Inputs</text>
+<polyline points="135,308 135,280 242,280 242,372 321,372" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="297,372 297,360" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="321,372 321,360" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+</g>
+<rect x="10" y="266" width="224" height="396" rx="12" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="122" y="259" font-size="12" fill="#C0392B" text-anchor="middle">removed: the encoder</text>
+<rect x="268" y="166" width="172" height="358" rx="10" fill="#F1F1F1" stroke="#222222" stroke-width="1.2"/>
+<polyline points="345,539 345,500" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="305,500 385,500" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="305,500 305,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="345,500 345,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="385,500 385,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="434" width="130" height="54" rx="5" fill="#FBDDB7" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="450.3" font-size="13" fill="#222222" text-anchor="middle">Masked</text>
+<text x="345" y="465.7" font-size="13" fill="#222222" text-anchor="middle">Multi-Head</text>
+<text x="345" y="481.0" font-size="13" fill="#222222" text-anchor="middle">Attention</text>
+<polyline points="345,434 345,420" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="398" width="130" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="413.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="345,512 428.0,512 428.0,409 410.0,409" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<g opacity="0.33">
+<polyline points="345,398 345,360" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="320" width="130" height="40" rx="5" fill="#FBDDB7" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="337.0" font-size="13" fill="#222222" text-anchor="middle">Multi-Head</text>
+<text x="345" y="352.3" font-size="13" fill="#222222" text-anchor="middle">Attention</text>
+<polyline points="345,320 345,306" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="284" width="130" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="299.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="345,384 428.0,384 428.0,295 410.0,295" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+</g>
+<rect x="270" y="278" width="168" height="114" rx="8" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="7 5"/>
+<polyline points="345,284 345,256" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="216" width="130" height="40" rx="5" fill="#CBE6F3" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="233.0" font-size="13" fill="#222222" text-anchor="middle">Feed</text>
+<text x="345" y="248.4" font-size="13" fill="#222222" text-anchor="middle">Forward</text>
+<polyline points="345,216 345,202" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="180" width="130" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="195.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="345,270 428.0,270 428.0,191 410.0,191" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="448" y="350" font-size="14" fill="#222222">N×</text>
+<circle cx="345" cy="548" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M339,548 H351 M345,542 V554" stroke="#222222" stroke-width="1.2"/>
+<circle cx="385" cy="548" r="13" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<polyline points="376.0,548.0 376.8,546.7 377.5,545.5 378.2,544.5 379.0,543.7 379.8,543.2 380.5,543.0 381.2,543.2 382.0,543.7 382.8,544.5 383.5,545.5 384.2,546.7 385.0,548.0 385.8,549.3 386.5,550.5 387.2,551.5 388.0,552.3 388.8,552.8 389.5,553.0 390.2,552.8 391.0,552.3 391.8,551.5 392.5,550.5 393.2,549.3 394.0,548.0" fill="none" stroke="#222222" stroke-width="1.1"/>
+<polyline points="372,548 354,548" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="404" y="545" font-size="12" fill="#222222">Positional</text>
+<text x="404" y="560" font-size="12" fill="#222222">Encoding</text>
+<polyline points="345,572 345,557" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="572" width="130" height="40" rx="5" fill="#F8D9D8" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="589.0" font-size="13" fill="#222222" text-anchor="middle">Output</text>
+<text x="345" y="604.4" font-size="13" fill="#222222" text-anchor="middle">Embedding</text>
+<polyline points="345,630 345,612" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="345" y="645" font-size="13" fill="#222222" text-anchor="middle">Outputs</text>
+<text x="345" y="660" font-size="13" fill="#222222" text-anchor="middle">(shifted right)</text>
+<polyline points="345,180 345,148" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="124" width="130" height="24" rx="5" fill="#DCDCF4" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="140.7" font-size="13" fill="#222222" text-anchor="middle">Linear</text>
+<polyline points="345,124 345,110" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="280.0" y="86" width="130" height="24" rx="5" fill="#CDEBD3" stroke="#222222" stroke-width="1.2"/>
+<text x="345" y="102.7" font-size="13" fill="#222222" text-anchor="middle">Softmax</text>
+<polyline points="345,86 345,74" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="345" y="68" font-size="13" fill="#222222" text-anchor="middle">Output Probabilities</text>
+<text x="274" y="275" font-size="12" fill="#C0392B">removed</text>
+<polyline points="484,60 484,664" fill="none" stroke="#DDDDDD" stroke-width="1" stroke-linejoin="round"/>
+<text x="500" y="26" font-size="15" fill="#222222" font-weight="bold">This notebook: decoder-only</text>
+<text x="500" y="45" font-size="12.5" fill="#5F6368">The same drawing, labelled with the code that builds each part</text>
+<rect x="520" y="280" width="192" height="244" rx="10" fill="#F1F1F1" stroke="#222222" stroke-width="1.2"/>
+<polyline points="625,539 625,500" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="585,500 665,500" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="585,500 585,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="625,500 625,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="665,500 665,488" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="434" width="150" height="54" rx="5" fill="#FBDDB7" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="450.3" font-size="13" fill="#222222" text-anchor="middle">Masked</text>
+<text x="625" y="465.7" font-size="13" fill="#222222" text-anchor="middle">Multi-Head</text>
+<text x="625" y="481.0" font-size="13" fill="#222222" text-anchor="middle">Attention</text>
+<polyline points="625,434 625,420" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="398" width="150" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="413.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="625,512 532.0,512 532.0,409 550.0,409" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="625,398 625,370" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="330" width="150" height="40" rx="5" fill="#CBE6F3" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="347.0" font-size="13" fill="#222222" text-anchor="middle">Feed</text>
+<text x="625" y="362.3" font-size="13" fill="#222222" text-anchor="middle">Forward</text>
+<polyline points="625,330 625,316" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="294" width="150" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="309.7" font-size="13" fill="#222222" text-anchor="middle">Add &amp; Norm</text>
+<polyline points="625,384 532.0,384 532.0,305 550.0,305" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="514" y="406" font-size="14" fill="#222222" text-anchor="end">N×</text>
+<circle cx="625" cy="548" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M619,548 H631 M625,542 V554" stroke="#222222" stroke-width="1.2"/>
+<circle cx="665" cy="548" r="13" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<polyline points="656.0,548.0 656.8,546.7 657.5,545.5 658.2,544.5 659.0,543.7 659.8,543.2 660.5,543.0 661.2,543.2 662.0,543.7 662.8,544.5 663.5,545.5 664.2,546.7 665.0,548.0 665.8,549.3 666.5,550.5 667.2,551.5 668.0,552.3 668.8,552.8 669.5,553.0 670.2,552.8 671.0,552.3 671.8,551.5 672.5,550.5 673.2,549.3 674.0,548.0" fill="none" stroke="#222222" stroke-width="1.1"/>
+<polyline points="652,548 634,548" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="625,572 625,557" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="572" width="150" height="40" rx="5" fill="#F8D9D8" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="596.7" font-size="13" fill="#222222" text-anchor="middle">Embedding</text>
+<polyline points="625,630 625,612" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="625" y="645" font-size="13" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">source</tspan>, then <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">target</tspan>, as one sequence</text>
+<text x="625" y="660" font-size="13" fill="#222222" text-anchor="middle">(<tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12">Batch.target</tspan>)</text>
+<polyline points="625,294 625,262" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="240" width="150" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="625" y="255.7" font-size="13" fill="#222222" text-anchor="middle">LayerNorm</text>
+<polyline points="625,240 625,226" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="202" width="150" height="24" rx="5" fill="#DCDCF4" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="218.7" font-size="13" fill="#222222" text-anchor="middle">Linear</text>
+<polyline points="625,202 625,188" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="550.0" y="164" width="150" height="24" rx="5" fill="#CDEBD3" stroke="#222222" stroke-width="1.2"/>
+<text x="625" y="180.7" font-size="13" fill="#222222" text-anchor="middle">Softmax</text>
+<polyline points="625,164 625,152" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="625" y="146" font-size="13" fill="#222222" text-anchor="middle">Next-token log-probabilities</text>
+<polyline points="704,164 709,164 709,226 704,226" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<polyline points="709,195 736,184" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="709" cy="195" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="188" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">Generator</tspan></text>
+<text x="742" y="203" font-size="11.5" fill="#5F6368">Linear to vocabulary size, then log_softmax</text>
+<polyline points="700,251 736,236" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="700" cy="251" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="240" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">Decoder.norm</tspan>, an <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">nn.LayerNorm</tspan></text>
+<text x="742" y="255" font-size="11.5" fill="#5F6368">not in the paper&#x27;s figure: see Figure 2</text>
+<polyline points="712,284 736,284" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="712" cy="284" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="288" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">Decoder</tspan>: N copies of <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">DecoderLayer</tspan></text>
+<text x="742" y="303" font-size="11.5" fill="#5F6368">made by <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">clones</tspan>; N = 2 for the copy task</text>
+<polyline points="700,305 736,332" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="700" cy="305" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="336" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">sublayer[1]</tspan>, a <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">SublayerConnection</tspan></text>
+<text x="742" y="351" font-size="11.5" fill="#5F6368">residual + norm around <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">feed_forward</tspan></text>
+<polyline points="700,350 736,376" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="700" cy="350" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="380" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">PositionwiseFeedForward</tspan> (<tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">feed_forward</tspan>)</text>
+<text x="742" y="395" font-size="11.5" fill="#5F6368">Linear, ReLU, Linear, at each position</text>
+<polyline points="700,409 736,420" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="700" cy="409" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="424" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">sublayer[0]</tspan>, a <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">SublayerConnection</tspan></text>
+<text x="742" y="439" font-size="11.5" fill="#5F6368">residual + norm around <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">self_attn</tspan></text>
+<polyline points="700,461 736,464" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="700" cy="461" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="468" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">MultiHeadedAttention</tspan> (<tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">self_attn</tspan>)</text>
+<text x="742" y="483" font-size="11.5" fill="#5F6368">masked by <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">subsequent_mask</tspan>: no looking ahead</text>
+<polyline points="678,548 736,532" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="678" cy="548" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="536" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">PositionalEncoding</tspan></text>
+<text x="742" y="551" font-size="11.5" fill="#5F6368">adds a sine/cosine pattern for each position</text>
+<polyline points="700,592 736,582" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="700" cy="592" r="2.2" fill="#A0A4A8"/>
+<text x="742" y="586" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">Embeddings</tspan></text>
+<text x="742" y="601" font-size="11.5" fill="#5F6368">token → vector. These two make <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">target_embed</tspan></text>
+</svg>
