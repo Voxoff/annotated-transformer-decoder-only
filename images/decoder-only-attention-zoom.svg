@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1005" height="1056.0" viewBox="0 0 1005 1056.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="head" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#222222"/></marker></defs>
+<rect width="1005" height="1056.0" fill="#ffffff"/>
+<text x="20" y="30" font-size="15" fill="#222222" font-weight="bold">Masked multi-head attention, opened up</text>
+<text x="20" y="49" font-size="12.5" fill="#5F6368">Left: where it sits in each <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">DecoderLayer</tspan>. Right: what happens inside it, step by step through the code. Both read from the bottom up, like Figure 1.</text>
+<polygon points="203.0,399 300,86 300,1026.0 203.0,459" fill="#FBDDB7" fill-opacity="0.35" stroke="none"/>
+<polyline points="203.0,399 300,86" fill="none" stroke="#E3A857" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<polyline points="203.0,459 300,1026.0" fill="none" stroke="#E3A857" stroke-width="1.1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="135" y="580" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">x</tspan>: <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, seq, 512)</tspan></text>
+<polyline points="135,566 135,522" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="70.0" y="500" width="130" height="22" rx="5" fill="#F1F3C3" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="515.7" font-size="13" fill="#222222" text-anchor="middle">LayerNorm</text>
+<polyline points="135,500 135,484" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="95,484 175,484" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round"/>
+<polyline points="95,484 95,456" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="100" y="476" font-size="10" fill="#5F6368">Q</text>
+<polyline points="135,484 135,456" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="140" y="476" font-size="10" fill="#5F6368">K</text>
+<polyline points="175,484 175,456" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="180" y="476" font-size="10" fill="#5F6368">V</text>
+<rect x="70.0" y="402" width="130" height="54" rx="5" fill="#FBDDB7" stroke="#222222" stroke-width="1.2"/>
+<text x="135" y="418.3" font-size="13" fill="#222222" text-anchor="middle">Masked</text>
+<text x="135" y="433.7" font-size="13" fill="#222222" text-anchor="middle">Multi-Head</text>
+<text x="135" y="449.0" font-size="13" fill="#222222" text-anchor="middle">Attention</text>
+<rect x="67.0" y="399" width="136" height="60" rx="7" fill="none" stroke="#E3A857" stroke-width="2"/>
+<polyline points="135,402 135,383" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<circle cx="135" cy="374" r="9" fill="#fff" stroke="#222222" stroke-width="1.2"/>
+<path d="M129,374 H141 M135,368 V380" stroke="#222222" stroke-width="1.2"/>
+<polyline points="135,548 55,548 55,374 126,374" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text transform="translate(51,461.0) rotate(-90)" font-size="10.5" text-anchor="middle" fill="#5F6368" font-style="italic">residual</text>
+<polyline points="135,365 135,334" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="135" y="312" font-size="12" fill="#222222" text-anchor="middle">on to <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">sublayer[1]</tspan></text>
+<text x="135" y="327" font-size="11.5" fill="#5F6368" text-anchor="middle">(the feed-forward)</text>
+<text x="20" y="112" font-size="11.5" fill="#5F6368"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">sublayer[0]</tspan> of every <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">DecoderLayer</tspan>:</text>
+<text x="20" y="128" font-size="11.5" fill="#5F6368"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">self_attn(x, x, x, target_mask)</tspan>,</text>
+<text x="20" y="144" font-size="11.5" fill="#5F6368">with a norm before it and</text>
+<text x="20" y="160" font-size="11.5" fill="#5F6368">a residual add after it</text>
+<rect x="300" y="72" width="690" height="968.0" rx="12" fill="#FFF8EF" stroke="#E3A857" stroke-width="1.6"/>
+<text x="318" y="100" font-size="14" fill="#222222" font-weight="bold">Inside <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13">MultiHeadedAttention.forward</tspan></text>
+<text x="318" y="119" font-size="12" fill="#5F6368"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">d_model</tspan> = 512 numbers per token, split across <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">h</tspan> = 8 heads of <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11">d_k</tspan> = 64</text>
+<text x="318" y="160.0" font-size="11.5" fill="#5F6368">out of the orange box, on to the residual add</text>
+<text x="318" y="1010.0" font-size="11.5" fill="#5F6368">in: the normed x, from the LayerNorm</text>
+<rect x="322.2" y="944.0" width="205.60000000000002" height="44" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="963.1" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">query</tspan>, <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">key</tspan>, <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">value</tspan></text>
+<text x="425" y="977.9" font-size="12.5" fill="#222222" text-anchor="middle">all x: <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, seq, 512)</tspan></text>
+<rect x="329.6" y="852.0" width="190.8" height="29" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="871.0" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, seq, 512)</tspan> each</text>
+<rect x="340.7" y="775.0" width="168.6" height="29" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="794.0" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, seq, 8, 64)</tspan></text>
+<rect x="340.7" y="698.0" width="168.6" height="29" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="717.0" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, 8, seq, 64)</tspan></text>
+<rect x="340.7" y="339.0" width="168.6" height="29" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="358.0" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, 8, seq, 64)</tspan></text>
+<rect x="348.1" y="247.0" width="153.8" height="29" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="266.0" font-size="12.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, seq, 512)</tspan></text>
+<rect x="318.5" y="170.0" width="213.0" height="29" rx="5" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+<text x="425" y="189.0" font-size="12.5" fill="#222222" text-anchor="middle">output: <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">(batch, seq, 512)</tspan></text>
+<polyline points="425,944.0 425,881.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="441" y="901.5" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">lin(x)</tspan> for each</text>
+<text x="441" y="916.5" font-size="11.5" fill="#5F6368">the first three of <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">self.linears</tspan>:</text>
+<text x="441" y="931.5" font-size="11.5" fill="#5F6368">a Linear(512, 512) for each</text>
+<polyline points="425,852.0 425,804.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="441" y="824.5" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">.view(batch_size, -1, self.h, self.d_k)</tspan></text>
+<text x="441" y="839.5" font-size="11.5" fill="#5F6368">cuts each token&#x27;s 512 numbers into 8 heads of 64</text>
+<polyline points="425,775.0 425,727.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="441" y="747.5" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">.transpose(1, 2)</tspan></text>
+<text x="441" y="762.5" font-size="11.5" fill="#5F6368">each head gets its own sequence</text>
+<polyline points="425,698.0 425,368.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="425,339.0 425,276.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="441" y="296.5" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">.transpose(1, 2).contiguous()</tspan></text>
+<text x="441" y="311.5" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">.view(batch_size, -1, self.h * self.d_k)</tspan></text>
+<text x="441" y="326.5" font-size="11.5" fill="#5F6368">puts the 8 heads side by side again</text>
+<polyline points="425,247.0 425,199.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="441" y="219.5" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">self.linears[-1](x)</tspan></text>
+<text x="441" y="234.5" font-size="11.5" fill="#5F6368">one last Linear mixes the heads together</text>
+<rect x="735" y="954.0" width="192" height="24" fill="#E3E3E3" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="960.0" x2="926.5" y2="960.0" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="966.0" x2="926.5" y2="966.0" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="972.0" x2="926.5" y2="972.0" stroke="#ffffff" stroke-width="1"/>
+<text x="831.0" y="994.0" font-size="11" fill="#5F6368" text-anchor="middle">512 numbers per token</text>
+<text x="727" y="970.0" font-size="11" fill="#5F6368" text-anchor="end">4 tokens</text>
+<rect x="749" y="844.5" width="192" height="24" fill="#D2D2D2" stroke="#222222" stroke-width="0.8"/>
+<line x1="749.5" y1="850.5" x2="940.5" y2="850.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="749.5" y1="856.5" x2="940.5" y2="856.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="749.5" y1="862.5" x2="940.5" y2="862.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="742" y="849.5" width="192" height="24" fill="#DADADA" stroke="#222222" stroke-width="0.8"/>
+<line x1="742.5" y1="855.5" x2="933.5" y2="855.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="742.5" y1="861.5" x2="933.5" y2="861.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="742.5" y1="867.5" x2="933.5" y2="867.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="735" y="854.5" width="192" height="24" fill="#E3E3E3" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="860.5" x2="926.5" y2="860.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="866.5" x2="926.5" y2="866.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="872.5" x2="926.5" y2="872.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="735" y="777.5" width="24" height="24" fill="#EF9A9A" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="783.5" x2="758.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="789.5" x2="758.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="795.5" x2="758.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="759" y="777.5" width="24" height="24" fill="#FFCC80" stroke="#222222" stroke-width="0.8"/>
+<line x1="759.5" y1="783.5" x2="782.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="759.5" y1="789.5" x2="782.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="759.5" y1="795.5" x2="782.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="783" y="777.5" width="24" height="24" fill="#FFF59D" stroke="#222222" stroke-width="0.8"/>
+<line x1="783.5" y1="783.5" x2="806.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="783.5" y1="789.5" x2="806.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="783.5" y1="795.5" x2="806.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="807" y="777.5" width="24" height="24" fill="#A5D6A7" stroke="#222222" stroke-width="0.8"/>
+<line x1="807.5" y1="783.5" x2="830.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="807.5" y1="789.5" x2="830.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="807.5" y1="795.5" x2="830.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="831" y="777.5" width="24" height="24" fill="#80DEEA" stroke="#222222" stroke-width="0.8"/>
+<line x1="831.5" y1="783.5" x2="854.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="831.5" y1="789.5" x2="854.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="831.5" y1="795.5" x2="854.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="855" y="777.5" width="24" height="24" fill="#90CAF9" stroke="#222222" stroke-width="0.8"/>
+<line x1="855.5" y1="783.5" x2="878.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="789.5" x2="878.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="795.5" x2="878.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="879" y="777.5" width="24" height="24" fill="#B39DDB" stroke="#222222" stroke-width="0.8"/>
+<line x1="879.5" y1="783.5" x2="902.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="879.5" y1="789.5" x2="902.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="879.5" y1="795.5" x2="902.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="903" y="777.5" width="24" height="24" fill="#F48FB1" stroke="#222222" stroke-width="0.8"/>
+<line x1="903.5" y1="783.5" x2="926.5" y2="783.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="903.5" y1="789.5" x2="926.5" y2="789.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="903.5" y1="795.5" x2="926.5" y2="795.5" stroke="#ffffff" stroke-width="1"/>
+<text x="831.0" y="817.5" font-size="11" fill="#5F6368" text-anchor="middle">8 heads × 64</text>
+<polyline points="747.0,776.5 747.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="735" y="700.5" width="24" height="24" fill="#EF9A9A" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="706.5" x2="758.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="712.5" x2="758.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="718.5" x2="758.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="771.0,776.5 777.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="765" y="700.5" width="24" height="24" fill="#FFCC80" stroke="#222222" stroke-width="0.8"/>
+<line x1="765.5" y1="706.5" x2="788.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="765.5" y1="712.5" x2="788.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="765.5" y1="718.5" x2="788.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="795.0,776.5 807.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="795" y="700.5" width="24" height="24" fill="#FFF59D" stroke="#222222" stroke-width="0.8"/>
+<line x1="795.5" y1="706.5" x2="818.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="795.5" y1="712.5" x2="818.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="795.5" y1="718.5" x2="818.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="819.0,776.5 837.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="825" y="700.5" width="24" height="24" fill="#A5D6A7" stroke="#222222" stroke-width="0.8"/>
+<line x1="825.5" y1="706.5" x2="848.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="825.5" y1="712.5" x2="848.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="825.5" y1="718.5" x2="848.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="843.0,776.5 867.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="855" y="700.5" width="24" height="24" fill="#80DEEA" stroke="#222222" stroke-width="0.8"/>
+<line x1="855.5" y1="706.5" x2="878.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="712.5" x2="878.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="718.5" x2="878.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="867.0,776.5 897.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="885" y="700.5" width="24" height="24" fill="#90CAF9" stroke="#222222" stroke-width="0.8"/>
+<line x1="885.5" y1="706.5" x2="908.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="885.5" y1="712.5" x2="908.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="885.5" y1="718.5" x2="908.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="891.0,776.5 927.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="915" y="700.5" width="24" height="24" fill="#B39DDB" stroke="#222222" stroke-width="0.8"/>
+<line x1="915.5" y1="706.5" x2="938.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="915.5" y1="712.5" x2="938.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="915.5" y1="718.5" x2="938.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="915.0,776.5 957.0,725.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="945" y="700.5" width="24" height="24" fill="#F48FB1" stroke="#222222" stroke-width="0.8"/>
+<line x1="945.5" y1="706.5" x2="968.5" y2="706.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="945.5" y1="712.5" x2="968.5" y2="712.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="945.5" y1="718.5" x2="968.5" y2="718.5" stroke="#ffffff" stroke-width="1"/>
+<text x="441" y="650.0" font-size="12.5" fill="#222222"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">attention(query, key, value, mask=mask)</tspan></text>
+<text x="441" y="665.0" font-size="11.5" fill="#5F6368">inside one head (pink), with made-up scores; all 8 heads do this at once</text>
+<text x="441" y="680.0" font-size="11.5" fill="#5F6368">each row is a position looking; each column, a position it looks at</text>
+<text x="517" y="472.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">scores</text>
+<text x="717" y="472.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">masked</text>
+<text x="917" y="472.0" font-size="12" fill="#222222" text-anchor="middle" font-weight="bold">weights</text>
+<rect x="465" y="480.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="478.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.2</text>
+<rect x="491" y="480.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="504.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.3</text>
+<rect x="517" y="480.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="530.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">-0.4</text>
+<rect x="543" y="480.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="556.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.9</text>
+<rect x="465" y="506.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="478.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.4</text>
+<rect x="491" y="506.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="504.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.0</text>
+<rect x="517" y="506.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="530.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.6</text>
+<rect x="543" y="506.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="556.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">-0.3</text>
+<rect x="465" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="478.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">-0.5</text>
+<rect x="491" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="504.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.8</text>
+<rect x="517" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="530.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.2</text>
+<rect x="543" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="556.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.2</text>
+<rect x="465" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="478.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.6</text>
+<rect x="491" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="504.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">-0.2</text>
+<rect x="517" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="530.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.9</text>
+<rect x="543" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="556.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.3</text>
+<rect x="465" y="480.0" width="104" height="104" fill="none" stroke="#222222" stroke-width="0.9"/>
+<rect x="665" y="480.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="678.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.2</text>
+<rect x="691" y="480.0" width="26" height="26" fill="#DCDCDC" stroke="#ffffff" stroke-width="1"/>
+<text x="704.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5F6368" text-anchor="middle">-1e9</text>
+<rect x="717" y="480.0" width="26" height="26" fill="#DCDCDC" stroke="#ffffff" stroke-width="1"/>
+<text x="730.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5F6368" text-anchor="middle">-1e9</text>
+<rect x="743" y="480.0" width="26" height="26" fill="#DCDCDC" stroke="#ffffff" stroke-width="1"/>
+<text x="756.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5F6368" text-anchor="middle">-1e9</text>
+<rect x="665" y="506.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="678.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.4</text>
+<rect x="691" y="506.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="704.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.0</text>
+<rect x="717" y="506.0" width="26" height="26" fill="#DCDCDC" stroke="#ffffff" stroke-width="1"/>
+<text x="730.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5F6368" text-anchor="middle">-1e9</text>
+<rect x="743" y="506.0" width="26" height="26" fill="#DCDCDC" stroke="#ffffff" stroke-width="1"/>
+<text x="756.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5F6368" text-anchor="middle">-1e9</text>
+<rect x="665" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="678.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">-0.5</text>
+<rect x="691" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="704.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.8</text>
+<rect x="717" y="532.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="730.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.2</text>
+<rect x="743" y="532.0" width="26" height="26" fill="#DCDCDC" stroke="#ffffff" stroke-width="1"/>
+<text x="756.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#5F6368" text-anchor="middle">-1e9</text>
+<rect x="665" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="678.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.6</text>
+<rect x="691" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="704.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">-0.2</text>
+<rect x="717" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="730.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.9</text>
+<rect x="743" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="756.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.3</text>
+<rect x="665" y="480.0" width="104" height="104" fill="none" stroke="#222222" stroke-width="0.9"/>
+<rect x="865" y="480.0" width="26" height="26" fill="#EF9A9A" stroke="#ffffff" stroke-width="1"/>
+<text x="878.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">1.00</text>
+<rect x="891" y="480.0" width="26" height="26" fill="#FFFFFF" stroke="#ffffff" stroke-width="1"/>
+<text x="904.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#A0A4A8" text-anchor="middle">0</text>
+<rect x="917" y="480.0" width="26" height="26" fill="#FFFFFF" stroke="#ffffff" stroke-width="1"/>
+<text x="930.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#A0A4A8" text-anchor="middle">0</text>
+<rect x="943" y="480.0" width="26" height="26" fill="#FFFFFF" stroke="#ffffff" stroke-width="1"/>
+<text x="956.0" y="496.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#A0A4A8" text-anchor="middle">0</text>
+<rect x="865" y="506.0" width="26" height="26" fill="#F9DBDB" stroke="#ffffff" stroke-width="1"/>
+<text x="878.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.35</text>
+<rect x="891" y="506.0" width="26" height="26" fill="#F5BEBE" stroke="#ffffff" stroke-width="1"/>
+<text x="904.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.65</text>
+<rect x="917" y="506.0" width="26" height="26" fill="#FFFFFF" stroke="#ffffff" stroke-width="1"/>
+<text x="930.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#A0A4A8" text-anchor="middle">0</text>
+<rect x="943" y="506.0" width="26" height="26" fill="#FFFFFF" stroke="#ffffff" stroke-width="1"/>
+<text x="956.0" y="522.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#A0A4A8" text-anchor="middle">0</text>
+<rect x="865" y="532.0" width="26" height="26" fill="#FDF5F5" stroke="#ffffff" stroke-width="1"/>
+<text x="878.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.10</text>
+<rect x="891" y="532.0" width="26" height="26" fill="#F9DADA" stroke="#ffffff" stroke-width="1"/>
+<text x="904.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.36</text>
+<rect x="917" y="532.0" width="26" height="26" fill="#F6C8C8" stroke="#ffffff" stroke-width="1"/>
+<text x="930.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.54</text>
+<rect x="943" y="532.0" width="26" height="26" fill="#FFFFFF" stroke="#ffffff" stroke-width="1"/>
+<text x="956.0" y="548.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#A0A4A8" text-anchor="middle">0</text>
+<rect x="865" y="558.0" width="26" height="26" fill="#FCEAEA" stroke="#ffffff" stroke-width="1"/>
+<text x="878.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.21</text>
+<rect x="891" y="558.0" width="26" height="26" fill="#FEF6F6" stroke="#ffffff" stroke-width="1"/>
+<text x="904.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.09</text>
+<rect x="917" y="558.0" width="26" height="26" fill="#FBE3E3" stroke="#ffffff" stroke-width="1"/>
+<text x="930.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.28</text>
+<rect x="943" y="558.0" width="26" height="26" fill="#F8D5D5" stroke="#ffffff" stroke-width="1"/>
+<text x="956.0" y="574.4" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="9.5" fill="#222222" text-anchor="middle">0.42</text>
+<rect x="865" y="480.0" width="104" height="104" fill="none" stroke="#222222" stroke-width="0.9"/>
+<polyline points="575,532.0 659,532.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="775,532.0 859,532.0" fill="none" stroke="#222222" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="517" y="601.0" font-size="11.5" fill="#222222" text-anchor="middle">every query · every key,</text>
+<text x="517" y="615.0" font-size="11" fill="#5F6368" text-anchor="middle">divided by √64 = 8</text>
+<text x="717" y="601.0" font-size="11.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">masked_fill(mask == 0, -1e9)</tspan></text>
+<text x="717" y="615.0" font-size="11" fill="#5F6368" text-anchor="middle">no looking ahead</text>
+<text x="917" y="601.0" font-size="11.5" fill="#222222" text-anchor="middle"><tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">softmax(dim=-1)</tspan></text>
+<text x="917" y="615.0" font-size="11" fill="#5F6368" text-anchor="middle">each row sums to 1</text>
+<text x="441" y="398.0" font-size="12.5" fill="#222222">then <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="11.5">torch.matmul(attention_weights, value)</tspan></text>
+<text x="441" y="413.0" font-size="11.5" fill="#5F6368">each position&#x27;s output is a weighted average of the values it can see</text>
+<text x="441" y="428.0" font-size="11.5" fill="#5F6368">the weights are kept in <tspan font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="10.5">self.attention_weights</tspan>, for the heatmaps at the end</text>
+<rect x="735" y="341.5" width="24" height="24" fill="#EF9A9A" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="347.5" x2="758.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="353.5" x2="758.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="359.5" x2="758.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="747.0,340.5 747.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="765" y="341.5" width="24" height="24" fill="#FFCC80" stroke="#222222" stroke-width="0.8"/>
+<line x1="765.5" y1="347.5" x2="788.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="765.5" y1="353.5" x2="788.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="765.5" y1="359.5" x2="788.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="777.0,340.5 771.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="795" y="341.5" width="24" height="24" fill="#FFF59D" stroke="#222222" stroke-width="0.8"/>
+<line x1="795.5" y1="347.5" x2="818.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="795.5" y1="353.5" x2="818.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="795.5" y1="359.5" x2="818.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="807.0,340.5 795.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="825" y="341.5" width="24" height="24" fill="#A5D6A7" stroke="#222222" stroke-width="0.8"/>
+<line x1="825.5" y1="347.5" x2="848.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="825.5" y1="353.5" x2="848.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="825.5" y1="359.5" x2="848.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="837.0,340.5 819.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="855" y="341.5" width="24" height="24" fill="#80DEEA" stroke="#222222" stroke-width="0.8"/>
+<line x1="855.5" y1="347.5" x2="878.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="353.5" x2="878.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="359.5" x2="878.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="867.0,340.5 843.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="885" y="341.5" width="24" height="24" fill="#90CAF9" stroke="#222222" stroke-width="0.8"/>
+<line x1="885.5" y1="347.5" x2="908.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="885.5" y1="353.5" x2="908.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="885.5" y1="359.5" x2="908.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="897.0,340.5 867.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="915" y="341.5" width="24" height="24" fill="#B39DDB" stroke="#222222" stroke-width="0.8"/>
+<line x1="915.5" y1="347.5" x2="938.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="915.5" y1="353.5" x2="938.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="915.5" y1="359.5" x2="938.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="927.0,340.5 891.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="945" y="341.5" width="24" height="24" fill="#F48FB1" stroke="#222222" stroke-width="0.8"/>
+<line x1="945.5" y1="347.5" x2="968.5" y2="347.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="945.5" y1="353.5" x2="968.5" y2="353.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="945.5" y1="359.5" x2="968.5" y2="359.5" stroke="#ffffff" stroke-width="1"/>
+<polyline points="957.0,340.5 915.0,274.5" fill="none" stroke="#A0A4A8" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="735" y="249.5" width="24" height="24" fill="#EF9A9A" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="255.5" x2="758.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="261.5" x2="758.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="267.5" x2="758.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="759" y="249.5" width="24" height="24" fill="#FFCC80" stroke="#222222" stroke-width="0.8"/>
+<line x1="759.5" y1="255.5" x2="782.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="759.5" y1="261.5" x2="782.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="759.5" y1="267.5" x2="782.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="783" y="249.5" width="24" height="24" fill="#FFF59D" stroke="#222222" stroke-width="0.8"/>
+<line x1="783.5" y1="255.5" x2="806.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="783.5" y1="261.5" x2="806.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="783.5" y1="267.5" x2="806.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="807" y="249.5" width="24" height="24" fill="#A5D6A7" stroke="#222222" stroke-width="0.8"/>
+<line x1="807.5" y1="255.5" x2="830.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="807.5" y1="261.5" x2="830.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="807.5" y1="267.5" x2="830.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="831" y="249.5" width="24" height="24" fill="#80DEEA" stroke="#222222" stroke-width="0.8"/>
+<line x1="831.5" y1="255.5" x2="854.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="831.5" y1="261.5" x2="854.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="831.5" y1="267.5" x2="854.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="855" y="249.5" width="24" height="24" fill="#90CAF9" stroke="#222222" stroke-width="0.8"/>
+<line x1="855.5" y1="255.5" x2="878.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="261.5" x2="878.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="855.5" y1="267.5" x2="878.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="879" y="249.5" width="24" height="24" fill="#B39DDB" stroke="#222222" stroke-width="0.8"/>
+<line x1="879.5" y1="255.5" x2="902.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="879.5" y1="261.5" x2="902.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="879.5" y1="267.5" x2="902.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="903" y="249.5" width="24" height="24" fill="#F48FB1" stroke="#222222" stroke-width="0.8"/>
+<line x1="903.5" y1="255.5" x2="926.5" y2="255.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="903.5" y1="261.5" x2="926.5" y2="261.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="903.5" y1="267.5" x2="926.5" y2="267.5" stroke="#ffffff" stroke-width="1"/>
+<rect x="735" y="172.5" width="192" height="24" fill="#D9D2E9" stroke="#222222" stroke-width="0.8"/>
+<line x1="735.5" y1="178.5" x2="926.5" y2="178.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="184.5" x2="926.5" y2="184.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="735.5" y1="190.5" x2="926.5" y2="190.5" stroke="#ffffff" stroke-width="1"/>
+</svg>

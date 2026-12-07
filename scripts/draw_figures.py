@@ -412,86 +412,181 @@ def mat(f, x, yc, w, fill, rows=4, rh=6):
         f.add(f'<line x1="{x + 0.5}" y1="{y + r * rh}" x2="{x + w - 0.5}" y2="{y + r * rh}" stroke="#ffffff" stroke-width="1"/>')
 
 
-def weights_grid(f, x, yc, colour, n=4, cs=6):
-    "One head's (seq, seq) attention weights: the causal mask leaves the upper triangle empty."
-    y = yc - n * cs / 2
-    for i in range(n):
-        for j in range(n):
-            fill = colour if j <= i else "#ffffff"
-            f.add(f'<rect x="{x + j * cs}" y="{y + i * cs}" width="{cs}" height="{cs}" fill="{fill}" stroke="{LIGHT}" stroke-width="0.5"/>')
-    f.add(f'<rect x="{x}" y="{y}" width="{n * cs}" height="{n * cs}" fill="none" stroke="{INK}" stroke-width="0.8"/>')
 
 
 # ---------------------------------------------------------------------------
-# Figure 3: the tensor shapes through MultiHeadedAttention.forward
+# Figure 3: masked multi-head attention, opened up: the orange box on the left,
+# what happens inside it on the right
 # ---------------------------------------------------------------------------
+
+ZOOM = "#E3A857"  # the zoom wedge and the right panel's frame
+
 
 def figure_3():
-    PX, SX, GW, GAP = 205, 600, 32, 8  # pill centre, sketch left edge, head width, gap between heads
+    "Masked multi-head attention, opened up. Reads bottom to top, like Figure 1."
+    W = 1005
+    RX0, RX1, RY0 = 300, 990, 72  # the right panel's frame
+    PX, SX, GW, GAP = 425, 735, 24, 6  # pill centre, sketch left edge, head width, gap between heads
+    JOIN = 8 * GW  # 8 heads side by side
+    CELL = 26  # attention grid cells
+
+    # from the bottom (the input) to the top (the output); ops[i] sits between pills[i] and pills[i + 1]
     pills = [
-        "`x`: `(batch, seq, 512)`",
-        "`query`, `key`, `value`: each `(batch, seq, 512)`",
-        "`(batch, seq, 8, 64)`",
-        "`(batch, 8, seq, 64)`",
-        "`(batch, 8, seq, 64)`",
-        "`(batch, seq, 512)`",
-        "output: `(batch, seq, 512)`",
+        ["`query`, `key`, `value`", "all x: `(batch, seq, 512)`"],
+        ["`(batch, seq, 512)` each"],
+        ["`(batch, seq, 8, 64)`"],
+        ["`(batch, 8, seq, 64)`"],
+        ["`(batch, 8, seq, 64)`"],
+        ["`(batch, seq, 512)`"],
+        ["output: `(batch, seq, 512)`"],
     ]
     ops = [
-        (["`lin(x)`, three times"], ["the first three of `self.linears`, one each for query,", "key and value; self-attention passes x as all three"]),
+        (["`lin(x)` for each"], ["the first three of `self.linears`:", "a Linear(512, 512) for each"]),
         (["`.view(batch_size, -1, self.h, self.d_k)`"], ["cuts each token's 512 numbers into 8 heads of 64"]),
-        (["`.transpose(1, 2)`"], ["swaps the seq and head axes: each head gets its own sequence"]),
-        (["`attention(query, key, value, mask=mask)`"], ["each head attends on its own, with its own weights"]),
+        (["`.transpose(1, 2)`"], ["each head gets its own sequence"]),
+        None,  # attention(): drawn as a strip
         (["`.transpose(1, 2).contiguous()`", "`.view(batch_size, -1, self.h * self.d_k)`"], ["puts the 8 heads side by side again"]),
         (["`self.linears[-1](x)`"], ["one last Linear mixes the heads together"]),
     ]
-    gaps = [max(48, 15 * (len(c) + len(n)) + 18) for c, n in ops]
-    gaps[3] = 92  # room for the weights
-    ys = [106]
-    for g in gaps:
-        ys.append(ys[-1] + 30 + g)
-    f = Fig(940, ys[-1] + 52)
+    heights = [14 + 15 * len(p) for p in pills]
+    STRIP = 330  # the gap that holds attention()'s strip
+    gaps = [STRIP if o is None else max(48, 15 * (len(o[0]) + len(o[1])) + 18) for o in ops]
+    ys = [0.0] * len(pills)
+    ys[-1] = RY0 + 98 + heights[-1] / 2  # the output, at the top
+    for i in range(len(pills) - 2, -1, -1):
+        ys[i] = ys[i + 1] + heights[i + 1] / 2 + gaps[i] + heights[i] / 2
+    RY1 = ys[0] + heights[0] / 2 + 52
+    f = Fig(W, RY1 + 16)
 
-    text(f, 24, 30, "Inside `MultiHeadedAttention.forward`: the tensor shapes", 15, weight="bold")
-    text(f, 24, 49, "`d_model` = 512 numbers per token, split across `h` = 8 heads of `d_k` = 64", 12.5, fill=GREY)
+    text(f, 20, 30, "Masked multi-head attention, opened up", 15, weight="bold")
+    text(f, 20, 49, "Left: where it sits in each `DecoderLayer`. Right: what happens inside it, step by step through the code. "
+         "Both read from the bottom up, like Figure 1.", 12.5, fill=GREY)
 
-    for i, (s, y) in enumerate(zip(pills, ys)):
-        plain = re.sub(r"`", "", s)
-        box(f, PX, y - 15, len(plain) * 7.4 + 28, 30, "#F7F7F7", [s], size=12.5)
-    for (code, notes), y0, y1 in zip(ops, ys, ys[1:]):
-        line(f, [(PX, y0 + 15), (PX, y1 - 15)], head=True)
-        n = len(code) + len(notes)
-        mid = (y0 + y1) / 2
-        first = mid - (n - 1) * 15 / 2 + 4
+    # --- Left: the orange box in its sublayer, flowing up ------------------
+    LX, BW = 135, 130
+    B = RY0 + 330  # top of the orange box
+    P = B - 28  # the residual add, above the box
+    f.add(
+        f'<polygon points="{LX + BW / 2 + 3},{B - 3} {RX0},{RY0 + 14} {RX0},{RY1 - 14} {LX + BW / 2 + 3},{B + 57}" '
+        f'fill="{ATTN}" fill-opacity="0.35" stroke="none"/>'
+    )
+    line(f, [(LX + BW / 2 + 3, B - 3), (RX0, RY0 + 14)], color=ZOOM, width=1.1, dash="5 4")
+    line(f, [(LX + BW / 2 + 3, B + 57), (RX0, RY1 - 14)], color=ZOOM, width=1.1, dash="5 4")
+
+    text(f, LX, B + 178, "`x`: `(batch, seq, 512)`", 12.5, anchor="middle")
+    line(f, [(LX, B + 164), (LX, B + 120)], head=True)
+    box(f, LX, B + 98, BW, 22, NORM, ["LayerNorm"])
+    line(f, [(LX, B + 98), (LX, B + 82)])
+    line(f, [(LX - 40, B + 82), (LX + 40, B + 82)])
+    for dx, name in ((-40, "Q"), (0, "K"), (40, "V")):
+        line(f, [(LX + dx, B + 82), (LX + dx, B + 54)], head=True)
+        text(f, LX + dx + 5, B + 74, name, 10, fill=GREY)
+    box(f, LX, B, BW, 54, ATTN, ["Masked", "Multi-Head", "Attention"])
+    f.add(f'<rect x="{LX - BW / 2 - 3}" y="{B - 3}" width="{BW + 6}" height="60" rx="7" fill="none" stroke="{ZOOM}" stroke-width="2"/>')
+    line(f, [(LX, B), (LX, P + 9)], head=True)
+    plus(f, LX, P)
+    line(f, [(LX, B + 146), (LX - 80, B + 146), (LX - 80, P), (LX - 9, P)], head=True)  # the residual
+    f.add(f'<text transform="translate({LX - 84},{(B + 146 + P) / 2}) rotate(-90)" font-size="10.5" '
+          f'text-anchor="middle" fill="{GREY}" font-style="italic">residual</text>')
+    line(f, [(LX, P - 9), (LX, P - 40)], head=True)
+    text(f, LX, P - 62, "on to `sublayer[1]`", 12, anchor="middle")
+    text(f, LX, P - 47, "(the feed-forward)", 11.5, anchor="middle", fill=GREY)
+    notes = ["`sublayer[0]` of every `DecoderLayer`:", "`self_attn(x, x, x, target_mask)`,", "with a norm before it and", "a residual add after it"]
+    for i, s in enumerate(notes):
+        text(f, 20, RY0 + 40 + i * 16, s, 11.5, fill=GREY)
+
+    # --- Right: inside MultiHeadedAttention.forward, flowing up -----------
+    f.add(f'<rect x="{RX0}" y="{RY0}" width="{RX1 - RX0}" height="{RY1 - RY0}" rx="12" fill="#FFF8EF" stroke="{ZOOM}" stroke-width="1.6"/>')
+    text(f, RX0 + 18, RY0 + 28, "Inside `MultiHeadedAttention.forward`", 14, weight="bold")
+    text(f, RX0 + 18, RY0 + 47, "`d_model` = 512 numbers per token, split across `h` = 8 heads of `d_k` = 64", 12, fill=GREY)
+    text(f, RX0 + 18, ys[-1] - heights[-1] / 2 - 10, "out of the orange box, on to the residual add", 11.5, fill=GREY)
+    text(f, RX0 + 18, ys[0] + heights[0] / 2 + 22, "in: the normed x, from the LayerNorm", 11.5, fill=GREY)
+
+    for p, y, h in zip(pills, ys, heights):
+        width = max(len(re.sub("`", "", s)) for s in p) * 7.4 + 28
+        box(f, PX, y - h / 2, width, h, "#FFFFFF", p, size=12.5)
+    for i, o in enumerate(ops):
+        y_from, y_to = ys[i] - heights[i] / 2, ys[i + 1] + heights[i + 1] / 2
+        line(f, [(PX, y_from), (PX, y_to)], head=True)
+        if o is None:
+            continue
+        code, notes_ = o
+        n = len(code) + len(notes_)
+        first = (y_from + y_to) / 2 - (n - 1) * 15 / 2 + 4
         for k, s in enumerate(code):
             text(f, PX + 16, first + k * 15, s, 12.5)
-        for k, s in enumerate(notes):
+        for k, s in enumerate(notes_):
             text(f, PX + 16, first + (len(code) + k) * 15, s, 11.5, fill=GREY)
 
-    # sketches, one sequence of 4 tokens
     y0, y1, y2, y3, y4, y5, y6 = ys
-    mat(f, SX, y0, 256, "#E3E3E3")
-    text(f, SX + 128, y0 - 18, "512 numbers per token", 11, anchor="middle", fill=GREY)
-    text(f, SX - 10, y0 + 4, "4 tokens", 11, anchor="end", fill=GREY)
+    mat(f, SX, y0, JOIN, "#E3E3E3")
+    text(f, SX + JOIN / 2, y0 + 28, "512 numbers per token", 11, anchor="middle", fill=GREY)
+    text(f, SX - 8, y0 + 4, "4 tokens", 11, anchor="end", fill=GREY)
     for d, grey in ((2, "#D2D2D2"), (1, "#DADADA"), (0, "#E3E3E3")):  # query, key, value
-        mat(f, SX + d * 8, y1 - d * 6, 256, grey)
+        mat(f, SX + d * 7, y1 - d * 5, JOIN, grey)
     for k, c in enumerate(HEADS):
         mat(f, SX + k * GW, y2, GW, c)
-    text(f, SX + 128, y2 - 18, "8 heads × 64", 11, anchor="middle", fill=GREY)
+    text(f, SX + JOIN / 2, y2 + 28, "8 heads × 64", 11, anchor="middle", fill=GREY)
     for k, c in enumerate(HEADS):
-        line(f, [(SX + k * GW + GW / 2, y2 + 13), (SX + k * (GW + GAP) + GW / 2, y3 - 13)], color=LIGHT, width=0.9)
+        line(f, [(SX + k * GW + GW / 2, y2 - 13), (SX + k * (GW + GAP) + GW / 2, y3 + 13)], color=LIGHT, width=0.9)
         mat(f, SX + k * (GW + GAP), y3, GW, c)
-    yg = (y3 + y4) / 2
-    text(f, SX, yg - 20, "the weights, `(batch, 8, seq, seq)`: `self.attention_weights`", 11, fill=GREY)
-    for k, c in enumerate(HEADS):
-        weights_grid(f, SX + k * (GW + GAP) + 4, yg, c)
+
+    # attention(), inside one head, with made-up scores: read from the bottom of the strip up
+    z_top, z_bot = y4 + heights[4] / 2, y3 - heights[3] / 2
+    text(f, PX + 16, z_bot - 48, "`attention(query, key, value, mask=mask)`", 12.5)
+    text(f, PX + 16, z_bot - 33, "inside one head (pink), with made-up scores; all 8 heads do this at once", 11.5, fill=GREY)
+    text(f, PX + 16, z_bot - 18, "each row is a position looking; each column, a position it looks at", 11.5, fill=GREY)
+    scores = [[1.2, 0.3, -0.4, 0.9], [0.4, 1.0, 0.6, -0.3], [-0.5, 0.8, 1.2, 0.2], [0.6, -0.2, 0.9, 1.3]]
+    weights = []
+    for i, row in enumerate(scores):
+        e = [math.exp(v) if j <= i else 0.0 for j, v in enumerate(row)]
+        weights.append([v / sum(e) for v in e])
+    for row in weights:  # the rounded weights shown should still sum to 1
+        assert abs(sum(round(v, 2) for v in row) - 1) < 1e-9, row
+    pink = HEADS[0]
+
+    def shade(w):
+        "White to the head's colour, by weight."
+        r0, g0, b0 = (int(pink[i:i + 2], 16) for i in (1, 3, 5))
+        return "#%02X%02X%02X" % tuple(round(255 - (255 - c) * w) for c in (r0, g0, b0))
+
+    def grid(x, y, cell):
+        for i in range(4):
+            for j in range(4):
+                fill, s, color = cell(i, j)
+                f.add(f'<rect x="{x + j * CELL}" y="{y + i * CELL}" width="{CELL}" height="{CELL}" fill="{fill}" stroke="#ffffff" stroke-width="1"/>')
+                f.add(f'<text x="{x + j * CELL + CELL / 2}" y="{y + i * CELL + CELL / 2 + 3.4}" font-family="{MONO}" '
+                      f'font-size="9.5" fill="{color}" text-anchor="middle">{s}</text>')
+        f.add(f'<rect x="{x}" y="{y}" width="{4 * CELL}" height="{4 * CELL}" fill="none" stroke="{INK}" stroke-width="0.9"/>')
+
+    gx = [PX + 40, PX + 240, PX + 440]
+    gt = z_top + 112
+    gm = gt + 2 * CELL
+    for x, title in zip(gx, ("scores", "masked", "weights")):
+        text(f, x + 2 * CELL, gt - 8, title, 12, anchor="middle", weight="bold")
+    grid(gx[0], gt, lambda i, j: ("#FBE3E3", f"{scores[i][j]:.1f}", INK))
+    grid(gx[1], gt, lambda i, j: ("#FBE3E3", f"{scores[i][j]:.1f}", INK) if j <= i else ("#DCDCDC", "-1e9", GREY))
+    grid(gx[2], gt, lambda i, j: (shade(weights[i][j]), f"{weights[i][j]:.2f}", INK) if j <= i else ("#FFFFFF", "0", LIGHT))
+    line(f, [(gx[0] + 4 * CELL + 6, gm), (gx[1] - 6, gm)], head=True)
+    line(f, [(gx[1] + 4 * CELL + 6, gm), (gx[2] - 6, gm)], head=True)
+    under = [
+        ["every query · every key,", "divided by √64 = 8"],
+        ["`masked_fill(mask == 0, -1e9)`", "no looking ahead"],
+        ["`softmax(dim=-1)`", "each row sums to 1"],
+    ]
+    for x, (a, b) in zip(gx, under):
+        text(f, x + 2 * CELL, gt + 4 * CELL + 17, a, 11.5, anchor="middle")
+        text(f, x + 2 * CELL, gt + 4 * CELL + 31, b, 11, anchor="middle", fill=GREY)
+    text(f, PX + 16, z_top + 30, "then `torch.matmul(attention_weights, value)`", 12.5)
+    text(f, PX + 16, z_top + 45, "each position's output is a weighted average of the values it can see", 11.5, fill=GREY)
+    text(f, PX + 16, z_top + 60, "the weights are kept in `self.attention_weights`, for the heatmaps at the end", 11.5, fill=GREY)
+
     for k, c in enumerate(HEADS):
         mat(f, SX + k * (GW + GAP), y4, GW, c)
-        line(f, [(SX + k * (GW + GAP) + GW / 2, y4 + 13), (SX + k * GW + GW / 2, y5 - 13)], color=LIGHT, width=0.9)
+        line(f, [(SX + k * (GW + GAP) + GW / 2, y4 - 13), (SX + k * GW + GW / 2, y5 + 13)], color=LIGHT, width=0.9)
     for k, c in enumerate(HEADS):
         mat(f, SX + k * GW, y5, GW, c)
-    mat(f, SX, y6, 256, "#D9D2E9")
-    text(f, PX, y6 + 34, "the same shape as x, so the residual add works", 11.5, anchor="middle", fill=GREY)
+    mat(f, SX, y6, JOIN, "#D9D2E9")
     return f
 
 
@@ -628,7 +723,7 @@ if __name__ == "__main__":
     figures = {
         "decoder-only-architecture.svg": figure_1,
         "decoder-only-sublayer.svg": figure_2,
-        "decoder-only-multihead.svg": figure_3,
+        "decoder-only-attention-zoom.svg": figure_3,
         "decoder-only-greedy-decode.svg": figure_4,
         "decoder-only-batch.svg": figure_5,
     }

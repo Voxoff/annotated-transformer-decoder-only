@@ -13,10 +13,13 @@
 #     name: python3
 # ---
 
+# %% [raw]
+#
+
 # %% [markdown]
 # # The Annotated Transformer, decoder-only
 #
-# This notebook builds the core of a Transformer: a decoder-only (GPT-style) model, written with the Annotated Transformer's code and trained on its copy task. Every part here is one the model needs. The paper's own model is this core plus an encoder, for translation, and some training extras; the last section says what each one does, and when you'd want it.
+# This notebook builds the core of a Transformer: a decoder-only model, based on the Annotated Transformer's.
 #
 # Without an encoder, the source has nowhere else to go, so it goes into the same sequence as the target: the model reads `source` then `target` as one sequence and predicts each next token. The causal mask is the only thing that stops it from looking ahead.
 
@@ -71,11 +74,11 @@ _ = torch.manual_seed(0)
 #
 # ## Model Architecture
 #
-# The original's `EncoderDecoder` with the encoder removed. `forward` embeds the sequence and runs the decoder; like the original, it returns the decoder's output, and the `generator` turns that into next-token log-probabilities.
+# We remove the encoder, use the decoder & the `generator` turns that into next-token log-probabilities.
 #
 # ![The paper's Transformer diagram with the encoder and the decoder's middle sublayer faded out, next to the decoder-only model labelled with the code that builds each part](images/decoder-only-architecture.svg)
 #
-# **Figure 1.** Left: the paper's diagram, with what this notebook removes faded and dashed in red: the whole encoder, and the decoder's middle sublayer, which attends to the encoder's output (`src_attn` in the original). Right: what's left, labelled with the code that builds each part. The source still goes through an embedding: it just enters at the front of the decoder's own sequence.
+# **Figure 1.** The source still goes through an embedding: it just enters at the front of the decoder's own sequence.
 
 # %%
 class DecoderOnly(nn.Module):
@@ -211,11 +214,11 @@ def attention(query, key, value, mask=None):
 
 
 # %% [markdown]
-# `MultiHeadedAttention` runs 8 of these attentions side by side. Each head gets its own 64-number slice of every token's projected vector, so each can learn to look for something different.
+# One attention gives each position one set of weights: one way of looking at the sequence. `MultiHeadedAttention` runs 8 smaller attentions side by side, each on its own 64-number slice of every token's projected vector, so each head can learn its own way of looking.
 #
-# ![The tensor shapes through MultiHeadedAttention.forward: each token's 512 numbers are cut into 8 coloured heads of 64, each head attends separately with its own masked weights, and the heads are joined back into 512](images/decoder-only-multihead.svg)
+# ![Left: the Masked Multi-Head Attention box in its sublayer, between a LayerNorm and the residual add. Right: the box opened up, following MultiHeadedAttention.forward, with the scores, the causal mask and the softmax inside one head](images/decoder-only-attention-zoom.svg)
 #
-# **Figure 3.** The tensor shapes through `MultiHeadedAttention.forward`, with `d_model` = 512 and `h` = 8. The sketches follow one sequence of 4 tokens, one row per token; query, key and value all take the same path. Each head (a colour) gets 64 of the 512 numbers for every token and attends with its own masked weights. The last Linear mixes the heads' outputs back together.
+# **Figure 3.** Masked multi-head attention, opened up. Left: the orange box from Figure 1, in its sublayer. Right: what happens inside it, following `MultiHeadedAttention.forward` with `d_model` = 512 and `h` = 8. The sketches follow one sequence of 4 tokens, one row per token, and each head is a colour. The strip in the middle opens up `attention` inside one head: the scores, the causal mask, and the softmax that turns each row into weights.
 
 # %%
 class MultiHeadedAttention(nn.Module):
@@ -287,7 +290,7 @@ class Embeddings(nn.Module):
 # %% [markdown]
 # ## Positional Encoding
 #
-# The original's sine and cosine encoding, minus dropout.
+# The embedding says what each token is, but not where it sits in the sequence, and attention doesn't notice order on its own. So each token's vector gets a fixed pattern added to it, a different one for each position, built from sines and cosines.
 
 # %%
 class PositionalEncoding(nn.Module):
@@ -321,7 +324,7 @@ def make_model(vocab, N=6, d_model=512, d_ff=2048, h=8):
     feed_forward = PositionwiseFeedForward(d_model, d_ff)
     model = DecoderOnly(
         Decoder(DecoderLayer(d_model, self_attn, feed_forward), N),
-        nn.Sequential(Embeddings(d_model, vocab), PositionalEncoding(d_model)),
+        nn.Sequential(Embeddings(d_model, vocab), PositionalEncoding(d_model)), # nn.Sequential(a, b)(x) is just b(a(x))
         Generator(d_model, vocab),
     )
 
@@ -340,8 +343,10 @@ def make_model(vocab, N=6, d_model=512, d_ff=2048, h=8):
 f"{sum(param.numel() for param in make_model(11, N=2).parameters()):,} parameters"
 
 
-# %% [markdown]
+# %% [markdown] jp-MarkdownHeadingCollapsed=true
 # ## Inference
+
+# %% [markdown]
 #
 # The original encodes the source once, then runs the decoder on its growing output. Here there is nothing to encode: the source and the start symbol form the opening of the sequence, and each predicted token is appended to it. (This is the original's `greedy_decode`, moved up from "A First Example" so the test below can use it.)
 #
@@ -375,7 +380,7 @@ def run_tests():
 run_tests()
 
 
-# %% [markdown]
+# %% [markdown] jp-MarkdownHeadingCollapsed=true
 # # Part 2: Model Training
 #
 # ## Batches and Masking
@@ -440,13 +445,11 @@ def run_epoch(data_iter, model, loss_compute, optimizer=None):
 # %% [markdown]
 # ## Optimizer and Regularization
 #
-# Plain Adam at a fixed learning rate. No warmup schedule (`rate`), no dropout and no label smoothing: see the end of the notebook for when you'd want them back.
+# Plain Adam at a fixed learning rate. No warmup schedule (`rate`), no dropout and no label smoothing.
 #
 # # A First Example
 #
 # ## Synthetic Data
-#
-# The original's copy-task data, minus some redundant copying. Every sequence starts with `1`, which doubles as the start symbol.
 
 # %%
 def data_gen(vocab, batch_size, nbatches):
@@ -459,8 +462,6 @@ def data_gen(vocab, batch_size, nbatches):
 
 # %% [markdown]
 # ## Loss Computation
-#
-# Unchanged.
 
 # %%
 class SimpleLossCompute:
@@ -481,7 +482,7 @@ class SimpleLossCompute:
         return loss.data * norm, loss
 
 
-# %% [markdown]
+# %% [markdown] jp-MarkdownHeadingCollapsed=true
 # ## Train the Simple Copy Task
 #
 # The original's `example_simple_model`, with the same model size, data, batch size and number of epochs. The original's copy task already turns label smoothing off (`smoothing=0.0`), and `LabelSmoothing` with no smoothing is just `nn.NLLLoss`.
@@ -518,7 +519,7 @@ out = greedy_decode(model, source, max_len=10, start_symbol=1)
 print(f"Copied exactly: {(out == source).all(dim=1).float().mean().item():.1%}")
 
 
-# %% [markdown]
+# %% [markdown] jp-MarkdownHeadingCollapsed=true
 # ## Attention Visualization
 #
 # The original's `get_decoder_self`, reading the weights each layer keeps from its last forward pass. In each map, rows are the positions doing the looking and columns are the positions being looked at; the causal mask leaves everything above the diagonal empty. Labels are `position:token`. The interesting part is the bottom half, where the model writes the copy.
@@ -569,16 +570,6 @@ for layer in range(len(model.decoder.layers)):
     print(f"layer {layer}: " + "  ".join(f"head {h}: {x:.0%}" for h, x in enumerate(hits.tolist())))
 
 # %% [markdown]
-# # Going further: translation
-#
-# The same code handles the original's German-to-English task (its Part 3) with a few changes:
-#
-# - Build **one vocabulary** covering both languages, since there is one `target_embed`.
-# - `Batch` works unchanged on the original's padded batches: the German is `source`, the English (starting with `<s>`) is `target`, `make_std_mask` hides the padding, and only the English is scored.
-# - The German is always padded to the same length, so the English always starts at the same position. When translating, pad the German the same way, and give `greedy_decode` the mask from `Batch.make_std_mask` instead of `subsequent_mask` so it ignores that padding too. Cut the output at `</s>`.
-#
-# The costs: sequences are about twice as long, and each German word only sees the German words before it, whereas the original's encoder reads the whole German sentence at once.
-#
 # ## What was dropped, and when you'd want it back
 #
 # - **Dropout and label smoothing** fight overfitting. The copy task's data is endless and random, so there is nothing to overfit. On real translation they help: in the paper's ablation (Table 3, English-German development set), removing dropout lowered BLEU from 25.8 to 24.6, and removing label smoothing lowered it to 25.3.
