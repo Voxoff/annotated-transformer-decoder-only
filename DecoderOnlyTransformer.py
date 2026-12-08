@@ -23,7 +23,7 @@
 #
 # Without an encoder, the source has nowhere else to go, so it goes into the same sequence as the target: the model reads `source` then `target` as one sequence and predicts each next token. The causal mask is the only thing that stops it from looking ahead.
 
-# %% [markdown] jp-MarkdownHeadingCollapsed=true
+# %% [markdown]
 # ## Explainer: Encoder-decoder vs decoder-only
 
 # %% [markdown]
@@ -81,9 +81,9 @@ _ = torch.manual_seed(0)
 # **Figure 1.** The source still goes through an embedding: it just enters at the front of the decoder's own sequence.
 
 # %%
-class DecoderOnly(nn.Module):
+class Transformer(nn.Module):
     """
-    A standard decoder-only architecture: the original's EncoderDecoder
+    A standard decoder-only Transformer: the original's EncoderDecoder
     without the encoder.
     """
 
@@ -284,7 +284,7 @@ class Embeddings(nn.Module):
         self.d_model = d_model
 
     def forward(self, x):
-        return self.lookup_table(x) * math.sqrt(self.d_model)
+        return self.lookup_table(x) * math.sqrt(self.d_model) # √(model_dimensions) is an unnecessary normalisation, not crucial.
 
 
 # %% [markdown]
@@ -322,7 +322,7 @@ def make_model(vocab, N=6, d_model=512, d_ff=2048, h=8):
     "Helper: Construct a model from hyperparameters."
     self_attn = MultiHeadedAttention(h, d_model)
     feed_forward = PositionwiseFeedForward(d_model, d_ff)
-    model = DecoderOnly(
+    model = Transformer(
         Decoder(DecoderLayer(d_model, self_attn, feed_forward), N),
         nn.Sequential(Embeddings(d_model, vocab), PositionalEncoding(d_model)), # nn.Sequential(a, b)(x) is just b(a(x))
         Generator(d_model, vocab),
